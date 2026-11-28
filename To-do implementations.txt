@@ -1,0 +1,12 @@
+﻿[x] Memoria local persiste: dados continuam no Zustand/localStorage e arquivos/imagens/videos ficam no IndexedDB quando Supabase nao esta configurado.
+[x] Persistencia compartilhada: adicionada integracao Supabase Free/Open Source para salvar workspace em Postgres e arquivos no Supabase Storage.
+[x] Atualizacao em tempo real: adicionada assinatura Supabase Realtime para sincronizar alteracoes entre usuarios; BroadcastChannel continua sincronizando abas locais.
+[x] Layout mobile: adicionadas margens e molduras responsivas para navbar, biblioteca, whiteboard e pastas.
+[x] Relacionamento entre itens: cards selecionados agora exibem acoes explicitas para iniciar/cancelar/concluir relacionamento.
+[x] Edicao ao selecionar card: painel de propriedades continua visivel no whiteboard e permite editar o card selecionado; relacionamentos tambem podem ser criados direto pelos cards.
+[x] Biblioteca junto da navbar: botao Biblioteca ficou destacado na barra de navegacao principal.
+[x] Navbar: botoes e estados da navegacao foram reforcados visualmente.
+[x] Logoff: botao Sair ficou visivel na topbar, fora do menu "...".
+[x] Recarregar/sair volta ao login: a inicializacao limpa a sessao e nao restaura usuario autenticado.
+[x] Pastas: botoes de abrir, editar informacoes e complementos ficaram mais visiveis/destacados.
+[ ] Configuracao externa pendente: criar projeto Supabase, executar supabase-schema.sql e preencher .env com URL/anon key.

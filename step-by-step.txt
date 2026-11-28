@@ -1,0 +1,157 @@
+Supabase setup for .env
+=======================
+
+Goal
+----
+Create a Supabase free project and collect the values needed by this app:
+
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
+VITE_SUPABASE_STORAGE_BUCKET
+VITE_SUPABASE_WORKSPACE_ID
+
+
+1. Create the Supabase project
+------------------------------
+1. Go to https://supabase.com
+2. Sign in or create a free account.
+3. Click "New project".
+4. Choose an organization.
+5. Fill the project form:
+   - Name: investigation-whiteboard
+   - Database password: create and save a strong password
+   - Region: choose the closest region to your users
+   - Pricing plan: Free
+6. Click "Create new project".
+7. Wait until Supabase finishes provisioning the project.
+
+
+2. Run the database/storage SQL
+-------------------------------
+1. In the Supabase project dashboard, open "SQL Editor".
+2. Click "New query".
+3. Open this repo file:
+   supabase-schema.sql
+4. Copy the full contents of supabase-schema.sql.
+5. Paste it into the Supabase SQL Editor.
+6. Click "Run".
+
+This creates:
+- public.workspace_snapshots table
+- realtime publication for workspace_snapshots
+- whiteboard-files storage bucket
+- read/write policies for the table and storage bucket
+
+
+3. Get VITE_SUPABASE_URL
+------------------------
+1. In the Supabase project dashboard, open "Project Settings".
+2. Open "Data API".
+3. Find "Project URL".
+4. Copy that URL.
+
+Put it in .env like this:
+
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+
+
+4. Get VITE_SUPABASE_ANON_KEY
+-----------------------------
+1. In the Supabase project dashboard, open "Project Settings".
+2. Open "API Keys".
+3. Find "anon public".
+4. Copy the anon public key.
+
+Put it in .env like this:
+
+VITE_SUPABASE_ANON_KEY=YOUR_ANON_PUBLIC_KEY
+
+Do not use the service_role key in the frontend .env file.
+
+
+5. Set VITE_SUPABASE_STORAGE_BUCKET
+-----------------------------------
+The SQL file creates a storage bucket named:
+
+whiteboard-files
+
+Put this in .env:
+
+VITE_SUPABASE_STORAGE_BUCKET=whiteboard-files
+
+
+6. Set VITE_SUPABASE_WORKSPACE_ID
+---------------------------------
+The app stores one shared workspace snapshot by ID.
+The SQL file creates the default workspace ID:
+
+default
+
+Put this in .env:
+
+VITE_SUPABASE_WORKSPACE_ID=default
+
+If you later want separate whiteboards/projects, use a different workspace ID for each one.
+
+
+7. Create the .env file
+-----------------------
+1. In the repo root, create a file named:
+   .env
+2. Use this template:
+
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_ANON_PUBLIC_KEY
+VITE_SUPABASE_STORAGE_BUCKET=whiteboard-files
+VITE_SUPABASE_WORKSPACE_ID=default
+
+3. Replace YOUR_PROJECT_REF and YOUR_ANON_PUBLIC_KEY with the real values from Supabase.
+4. Save the file.
+
+
+8. Restart the dev server
+-------------------------
+After creating or editing .env, restart Vite:
+
+npm.cmd run dev
+
+Then open:
+
+http://127.0.0.1:5173/
+
+
+9. Quick test
+-------------
+1. Log in.
+2. Create or edit one evidence item.
+3. Upload an image or file.
+4. Open the app in another browser window.
+5. Log in as another user.
+6. Confirm the evidence appears in both windows.
+
+
+Expected final .env shape
+-------------------------
+VITE_SUPABASE_URL=https://xxxxxxxxxxxxxxxxxxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+VITE_SUPABASE_STORAGE_BUCKET=whiteboard-files
+VITE_SUPABASE_WORKSPACE_ID=default
+
+
+Troubleshooting
+---------------
+If data does not sync:
+- Confirm .env exists in the repo root.
+- Confirm Vite was restarted after editing .env.
+- Confirm supabase-schema.sql ran successfully.
+- Confirm the table public.workspace_snapshots exists.
+- Confirm the storage bucket whiteboard-files exists.
+- Confirm Realtime is enabled for public.workspace_snapshots.
+
+If uploads fail:
+- Confirm the whiteboard-files bucket exists.
+- Confirm the storage policies from supabase-schema.sql were created.
+- Confirm VITE_SUPABASE_STORAGE_BUCKET=whiteboard-files.
+
+If the app still works without Supabase:
+- That is expected. Without valid Supabase env vars, the app falls back to local browser persistence.
