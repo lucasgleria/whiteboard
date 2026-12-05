@@ -47,3 +47,7 @@ O arquivo `worker/index.ts` deriva a senha recebida, compara com o hash do usuar
 ## Nota sobre esta versão pública
 
 Os hashes de senha usados no fallback de desenvolvimento (`src/services/auth.ts`) e a senha inicial citada no documento de planejamento foram removidos. Para rodar localmente sem o Worker, preencha `devPasswordHashes` com o SHA-256 das suas próprias senhas de teste.
+
+---
+
+Se este projeto te ajuda, você pode apoiar com um café: [buymeacoffee.com/lucasleria](https://buymeacoffee.com/lucasleria)
